@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ранок — сніданки і кава</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--yolk:#ffd23f;--butter:#fff3c4;--ink:#24211b;--sky:#5bb8e6;--plate:#fffdf6;--muted:#5d5648}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--yolk);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1160px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--yolk);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);border-bottom:2px solid var(--ink)}
+.logo{font-family:Caprasimo,serif;font-size:28px;text-decoration:none}
+nav .links{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+nav .links a{text-decoration:none;padding:8px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;font:700 16px Manrope,sans-serif;background:var(--ink);color:var(--yolk);border:0;border-radius:999px;padding:14px 26px;text-decoration:none;cursor:pointer;min-height:48px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-family:Caprasimo,serif;font-weight:400;font-size:clamp(44px,7.4vw,96px);line-height:.98;margin:0 0 22px;text-wrap:balance}
+h2{font-family:Caprasimo,serif;font-weight:400;font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:19px;max-width:30em;margin:0 0 28px}
+.hours{margin-top:22px;font-weight:600;color:var(--muted)}
+.pic svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:no-preference){.steam path{animation:rise 3.2s ease-in-out infinite}.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
+.about{background:var(--butter)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.facts{display:grid;gap:18px;align-content:start}
+.fact{display:flex;gap:16px;align-items:flex-start}
+.fact b{font-family:Caprasimo,serif;font-weight:400;font-size:26px;min-width:3.6em;line-height:1.2}
+.menu{background:var(--plate)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 28px}
+.tab{font:600 16px Manrope,sans-serif;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--plate)}
+.list{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:56px}
+.list li{break-inside:avoid;padding:14px 0;border-bottom:1px dashed #c9c0a6}
+.row{display:flex;align-items:baseline;gap:12px}
+.row span{font-weight:700;font-size:18px}
+.row i{flex:1;border-bottom:2px dotted #c9c0a6;transform:translateY(-5px)}
+.row em{font-style:normal;font-weight:700;white-space:nowrap}
+.list p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sky);color:#06283a;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+form{background:var(--plate);border:2px solid var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:8px 8px 0 var(--ink)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select{font:16px Manrope,sans-serif;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;background:var(--butter);border-radius:14px;padding:14px 16px;font-weight:600}
+.ok.on{display:block}
+.contacts{display:grid;gap:14px;font-size:17px}
+.contacts strong{display:block;font-size:15px;color:var(--muted)}
+footer{border-top:2px solid var(--ink);padding:22px max(5vw,18px);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:14px}
+@media(max-width:820px){.hero,.about .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.list{columns:1}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top">Ранок</a><div class="links"><a href="#about">Про нас</a><a href="#menu">Меню</a><a href="#book">Бронювання</a></div><a class="btn" href="#book">Забронювати</a></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Сніданки до третьої дня</h1>
+    <p class="lead">Маленька кав'ярня на Підвальній. Яйця бенедикт, сирники зі сметаною, власне обсмаження кави — і столик біля вікна, якщо прийдете раніше за всіх.</p>
+    <a class="btn" href="#menu">Подивитись меню</a>
+    <p class="hours">Щодня 8:00–15:00 · кухня до 14:30</p>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 560 440">
+      <ellipse cx="250" cy="300" rx="215" ry="70" fill="#e0b52b"/>
+      <ellipse cx="250" cy="282" rx="215" ry="72" fill="#fffdf6"/>
+      <ellipse cx="250" cy="282" rx="168" ry="52" fill="#f6f0dc"/>
+      <path d="M150 270c10-40 70-52 104-38 36-22 98-6 104 30 22 20-8 52-52 48-24 22-92 24-120 2-40 4-60-22-36-42z" fill="#fff"/>
+      <circle cx="250" cy="262" r="40" fill="#f9a51a"/>
+      <circle cx="250" cy="262" r="40" fill="url(#g1)"/>
+      <ellipse cx="236" cy="248" rx="11" ry="7" fill="#ffe08a"/>
+      <rect x="330" y="246" width="96" height="22" rx="11" fill="#c9773a" transform="rotate(-14 378 257)"/>
+      <rect x="336" y="268" width="90" height="20" rx="10" fill="#b4612a" transform="rotate(-8 381 278)"/>
+      <circle cx="170" cy="300" r="9" fill="#6fae4f"/><circle cx="186" cy="310" r="7" fill="#89c46a"/><circle cx="160" cy="314" r="6" fill="#5a9a3c"/>
+      <ellipse cx="470" cy="196" rx="70" ry="18" fill="#e0b52b"/>
+      <path d="M408 120h124l-12 74c-2 12-14 20-26 20h-48c-12 0-24-8-26-20z" fill="#5bb8e6"/>
+      <path d="M408 120h124l-3 18H411z" fill="#3e9ccb"/>
+      <path d="M530 138c26 0 34 30 10 42l-10 4" fill="none" stroke="#3e9ccb" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="470" cy="122" rx="60" ry="9" fill="#6b4226"/>
+      <g class="steam" fill="none" stroke="#24211b" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <path d="M448 96c-10-14 10-22 0-38"/><path d="M472 92c-10-14 10-22 0-38"/><path d="M496 96c-10-14 10-22 0-38"/>
+      </g>
+      <defs><radialGradient id="g1" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffd760"/><stop offset="1" stop-color="#f08c0a" stop-opacity=".2"/></radialGradient></defs>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>Кава, яку ми смажимо самі</h2>
+    <p>Ми відкрились, бо самі любимо довгі сніданки. Тісто для сирників замішуємо зранку, хліб беремо з пекарні через дорогу, а зерно обсмажуємо щотижня невеликими партіями.</p>
+    <p>Зранку тут тихо, ближче до обіду — гамірно. Якщо йдете компанією від шести людей, краще забронюйте столик.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>8:00</b><span>Відкриваємось, коли вулиця ще прокидається. Перша кава — з круасаном.</span></div>
+    <div class="fact"><b>24</b><span>Місця в залі та ще вісім на літній терасі.</span></div>
+    <div class="fact"><b>З собою</b><span>Кава і випічка навинос, а сніданки — у паперових боксах.</span></div>
+  </div>
+</div></section>
+
+<section class="band menu" id="menu"><div class="wrap">
+  <h2>Меню</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <ul class="list" id="list"></ul>
+</div></section>
+
+<section class="band book" id="book"><div class="wrap">
+  <div>
+    <h2>Забронювати столик</h2>
+    <p class="lead">Залиште заявку, і ми передзвонимо протягом пів години, щоб підтвердити.</p>
+    <div class="contacts">
+      <div><strong>Адреса</strong>вул. Підвальна, 12, Львів</div>
+      <div><strong>Телефон</strong>+380 67 000 00 00</div>
+      <div><strong>Години роботи</strong>Щодня 8:00–15:00</div>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <label>Ім'я<input id="n" required autocomplete="name"></label>
+    <label>Телефон<input id="p" required type="tel" autocomplete="tel" placeholder="+380"></label>
+    <div class="two">
+      <label>Дата<input id="d" type="date" required></label>
+      <label>Час<select id="t"></select></label>
+    </div>
+    <label>Скільки гостей<select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5–6</option><option>7+</option></select></label>
+    <button class="btn" type="submit">Забронювати столик</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer><span>© Ранок, Львів</span><span>Концепт сайту для вигаданої кав'ярні. Дизайн і розробка — Дамір Кайков</span></footer>
+
+<script>
+{
+const menu={
+ "Сніданки":[["Яйця бенедикт","Бріош, шинка, голландський соус, салат",215,"хіт"],["Сирники","Зі сметаною та ягідним варенням",165],["Шакшука","Томати, перець, два яйця, фета, хліб",185],["Тост з авокадо","Цільнозерновий хліб, яйце пашот, чилі",195],["Гранола","Йогурт, мед, сезонні фрукти",135],["Омлет з грибами","Печериці, сир, зелень",170]],
+ "Кава":[["Еспресо","Власне обсмаження, Бразилія",50],["Капучино","Можна на вівсяному",70],["Флет вайт","Подвійний еспресо",80],["Раф лавандовий","Вершки, лавандовий сироп",95,"новинка"],["Фільтр","V60 або батч",75],["Какао","З маршмелоу",80]],
+ "Випічка":[["Круасан","Вершкове масло",60],["Синабон","Кориця, вершковий сир",85],["Банановий хліб","Скибка, з горіхами",70],["Чізкейк","Класичний",110]]
+};
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const show=k=>{
+  tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  list.innerHTML=menu[k].map(([n,d,p,t])=>`<li><div class="row"><span>${n}${t?`<em class="tag">${t}</em>`:''}</span><i></i><em>${p} ₴</em></div><p>${d}</p></li>`).join('');
+};
+tabs.innerHTML=Object.keys(menu).map(k=>`<button class="tab" role="tab" data-k="${k}">${k}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.k)});
+show("Сніданки");
+const t=document.getElementById('t');
+for(let h=8;h<15;h++)for(const m of['00','30'])t.insertAdjacentHTML('beforeend',`<option>${h}:${m}</option>`);
+const d=document.getElementById('d');d.valueAsDate=new Date();
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=document.getElementById('ok'),n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim();
+  if(!n||!p){ok.textContent='Вкажіть ім\'я та телефон, щоб ми могли підтвердити бронювання.';ok.classList.add('on');return}
+  ok.textContent=`Так виглядатиме підтвердження: «${n}, чекаємо вас ${d.value||''} о ${t.value}». Це демо-версія сайту, заявка нікуди не надсилається.`;
+  ok.classList.add('on');
+});
+}
+</script>
+</body>
+</html>
